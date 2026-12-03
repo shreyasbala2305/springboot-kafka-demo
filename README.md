@@ -109,9 +109,9 @@ Event Processing
 - [x] Java Kafka Producer
 - [x] Java Kafka Consumer
 - [x] JSON serialization and deserialization
-- [ ] Multiple microservices communication
-- [ ] Retry and error handling
-- [ ] Dead Letter Topics
-- [ ] Message ordering and delivery guarantees
-- [ ] Idempotent consumers
-- [ ] Production-ready Kafka implementation
+- [x] Multiple microservices communication
+- [x] Retry and error handling
+- [x] Dead Letter Topics
+- [x] Message ordering and delivery guarantees
+- [x] Idempotent consumers
+- [x] Production-ready Kafka implementation
