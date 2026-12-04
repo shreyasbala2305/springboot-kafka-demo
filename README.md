@@ -56,6 +56,26 @@ Implemented a Spring Boot application integrated with Apache Kafka using Spring 
 - JSON serialization and deserialization.
 - Java record-based AppointmentEvent DTO.
 - Independent Kafka consumer groups.
+- Kafka event consumption using Spring Kafka.
+- JSON event deserialization.
+- Independent consumer group for billing.
+- Retry and Dead Letter Topic (DLT) handling.
+- Database-backed idempotent event processing.
+- PostgreSQL integration using Spring Data JPA.
+- Duplicate event detection using unique event IDs.
+- Transactional processing using Spring `@Transactional`.
+- Unit testing with JUnit 5 and Mockito.
+
+## Idempotency Implementation
+
+The Billing Service prevents duplicate event processing using a PostgreSQL table named `processed_events`.
+
+Each event contains a unique `eventId`. Before processing, the consumer attempts to insert that ID into PostgreSQL.
+
+- New event: accepted and processed.
+- Duplicate event: detected and skipped.
+
+See [Database-Backed Idempotent Kafka Consumer](docs/07-idempotent-consumer.md) for implementation details.
 
 ### Application Architecture
 
@@ -115,3 +135,34 @@ Event Processing
 - [x] Message ordering and delivery guarantees
 - [x] Idempotent consumers
 - [x] Production-ready Kafka implementation
+
+## Implemented Features
+
+- Kafka event consumption using Spring Kafka.
+- JSON event deserialization.
+- Independent consumer group for billing.
+- Retry and Dead Letter Topic (DLT) handling.
+- Database-backed idempotent event processing.
+- PostgreSQL integration using Spring Data JPA.
+- Duplicate event detection using unique event IDs.
+- Transactional processing using Spring `@Transactional`.
+- Unit testing with JUnit 5 and Mockito.
+
+## Idempotency Implementation
+
+The Billing Service prevents duplicate event processing using a PostgreSQL table named `processed_events`.
+
+Each event contains a unique `eventId`. Before processing, the consumer attempts to insert that ID into PostgreSQL.
+
+- New event: accepted and processed.
+- Duplicate event: detected and skipped.
+
+See [Database-Backed Idempotent Kafka Consumer](docs/01-idempotent-consumer.md) for implementation details.
+
+## Verification
+
+- PostgreSQL table creation verified.
+- Duplicate Kafka event delivery tested.
+- Only one database record created for the same event ID.
+- Unit test passed: `AppointmentBillingConsumerTest`.
+- Maven build successful.
